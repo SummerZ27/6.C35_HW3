@@ -1,0 +1,138 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<title>Vis & Society Assignment 3</title>
+	<link rel="stylesheet" href="https://vis-society.github.io/assignments/report.css" />
+</head>
+
+<body>
+	<header>
+		<h1>
+			<small>Assignment 3</small>
+			Visualization Critique & Redesign
+		</h1>
+
+		<p>
+			<strong>Summer Zhou</strong> — <em>xzhou27@mit.edu</em>
+		</p>
+	</header>
+
+	<main>
+		<section>
+			<h2>Reading & Critique</h2>
+
+			<figure>
+				<img src="https://vis-society.github.io/assets/imgs/covid-spiral.png" alt="Original COVID-19 spiral visualization" />
+			</figure>
+
+			<p>
+				Insights about the data/visualization:
+			</p>
+
+			<ul>
+				<li><strong>Insight 1:</strong> The cyclic nature of the graph shows repetitive seasonal patterns. March–July tends to have lower case counts; cases start increasing around August, and January marks the highest number of cases each year.</li>
+				<li><strong>Insight 2:</strong> Successive waves across the three years reach higher and higher peak case counts, with the maximum radial extent of the spiral occurring in January 2022.</li>
+				<li><strong>Insight 3:</strong> At the end of the graph, there is a dramatic increase in cases, representing the Omicron wave.</li>
+			</ul>
+
+			<p>
+				Design Critique:
+			</p>
+
+			<p>
+				<strong>Evaluation:</strong> The design is certainly very distinctive and creative. It uses a spiral to show two years of COVID-19 cases in one view. Distance for magnitude and the 7-day average line with a shaded band make the overall trend visible. The year arrows (2020, 2021, 2022) and month labels (Jan., April, July, Oct.) give temporal orientation, and the small triangular scale (0 to 150K cases) hints at the quantitative scale. The radial layout makes it easy to see seasonal trends and magnitude across years, and it clearly shows a dramatic increase in cases at the end of the graph. In terms of revealing important information, if its goal is to present an overall quantitiave understanding of the Covid years then it is not the most effective in terms of quantitative insights and understandability, but if its goal is to represent the last wave and how cases surged in this particular case it is relatively effective. 
+			</p>
+
+			<p>
+				<strong>Things for improvement:</strong> The design is not the most easily understood, and a couple of things are not clearly explained. First, the spiral encoding requires some effort for readers to grasp what is being shown—especially the relationship between the red band and the black line. One might assume that the distance from the black line to the radial center encodes nothing and the width of the red band represents the magnitude of case counts; alternatively, one could interpret the distance from the black line to the radial center as encoding magnitude and the red band as showing variability (this may be less likely, but it's not immediately obvious). Moreover, although it may be an intentional choice, the spiral makes it very hard to compare numbers across different times of the year and to get more than a rough sense of the values, since the scale is vague. Quantitatively, it doesn't really show much besides estimates.
+			</p>
+		</section>
+
+		<section>
+			<h2>Visualization Sketches</h2>
+
+			<figure>
+				<img src="sketch1.png" alt="Sketch 1: Trend on linear time scale" />
+				<figcaption>
+					Sketch 1: The trend in cases drawn on a linear time scale, with the horizontal axis spanning the same years as in the original visualization(e.g., Jan 2020 through Jan 2022).
+				</figcaption>
+			</figure>
+
+			
+			<p>
+				<strong>Rationale:</strong> A linear timeline addresses the spiral’s main drawback: it allows left-to-right reading and makes it easier to compare peaks and troughs across time. Putting the full span of years on one axis keeps the narrative continuous and lets viewers see when cases rose and fell without decoding radial position.
+			</p>
+
+			<p>
+				<strong>What worked and what didn’t:</strong> The linear axis makes it a lot easier to read and compare the scale of the cases. What’s not as good as the original visualization is the lack of representation for seasonal patterns and for comparing across different years in the same month.
+			</p>
+
+			<p>
+				<strong>Next graph:</strong> Since Sketch 1 doesn’t show seasonal patterns well, we want to give the cyclic graph another try. Instead of using the width of the red band as the measure of number of cases, we want to make it more visually obvious by using the radial distance from the line to the center.
+			</p>
+
+			<figure>
+				<img src="sketch3.png" alt="Sketch 2: Cyclical spiral — distance from black line to center = cases" />
+				<figcaption>
+					Sketch 2: One graph, cyclical (spiral). Distance from the black line to the center = number of cases. Time runs along the spiral (Jan 2020 → Jan 2022). Real data.
+				</figcaption>
+			</figure>
+
+			<p>
+				<strong>Rationale:</strong> We want to keep the cyclic nature of the graph. In the original visualization we found the width of the red band confusing, so we wanted to explore using radial distance instead. We clearly draw what each radius represents (e.g., 200K, 400K, 600K, 800K) and graph the line for the number of cases at each time.
+			</p>
+
+			<p>
+				<strong>What works and what doesn’t:</strong> This doesn’t really work. The redesign from the width of the red band to radial distance just makes things more confusing instead of clearer, as some parts of the line intersect when cases go back to a similar level as in a past year.
+			</p>
+
+			<p>
+				<strong>What we want to try next:</strong> We decided that keeping things linear is probably the best option. Instead, we want to put two years on top of each other so we can keep the clarity of a linear scale while splitting the view.
+			</p>
+
+			<figure>
+				<img src="sketch2.png" alt="Sketch 3: Two linear panels — Jan 2020–Jan 2021 (top), Jan 2021–Jan 2022 (bottom)" />
+				<figcaption>
+					Sketch 3: Jan 2020–Jan 2021 (top), Jan 2021–Jan 2022 (bottom). Same data and scale as Sketch 1, cut into two panels.
+				</figcaption>
+			</figure>
+
+			<p>
+				<strong>Rationale:</strong> We want to take advantage of how a linear time scale can effectively convey the quantitative relationship between cases at different times, while also making the repetitive seasonal patterns visible. So we draw the linear trend in two blocks (Jan 2020–Jan 2021 and Jan 2021–Jan 2022) and stack them vertically.
+			</p>
+
+			<p>
+				<strong>What works and what doesn’t:</strong> What we wanted to achieve before is mostly realized. However, the problem with having two graphs in one figure is that it’s often not immediately obvious what we are trying to convey and what information the reader is supposed to take away.
+			</p>
+
+			<p>
+				<strong>What we want to try next:</strong> For our final graph we want to keep the linearity and splitting by year but put the two panels in one graph.
+			</p>
+		</section>
+
+		<section>
+			<h2>Final Visualization Design</h2>
+
+			<figure>
+				<img src="HW3_final_visualization.png" alt="US COVID-19 cases: two overlaid lines by month, Jan 2020–Jan 2021 (blue) and Jan 2021–Jan 2022 (orange), with case-count labels at Jan 2020, Dec 2020, Sep 2021, Jan 2022" />
+				<figcaption>
+					Final visualization: US COVID-19 cases (7-day average), two years overlaid by month. Blue: Jan 2020–Jan 2021; orange: Jan 2021–Jan 2022 (truncated at peak). Labels show exact case counts at Jan 2020, Dec 2020, Sep 2021, and Jan 2022.
+				</figcaption>
+			</figure>
+
+		</section>
+
+		<section>
+			<h2>Final Writeup</h2>
+
+			<p>
+				I am trying to communicate two main aspects of COVID-19 cases: (1) how sharply cases peaked in January 2022, conveying the scale of the Omicron wave, and (2) seasonal patterns and year-over-year growth at a glance. I therefore emphasize trend over time, same-month comparability, and the relative scale of cases across the two years, rather than daily detail. I chose <strong>line marks</strong> for the 7-day rolling average because lines encode continuous change and make it easy to compare the two series at the same month. <strong>Color</strong> (blue for year 1, orange for year 2) distinguishes the two series without implying order and stays readable on a shared background. <strong>Scale:</strong> a shared linear y-axis allows direct magnitude comparison; the x-axis is month within a Jan–Jan cycle so both years align by calendar month and the scale is unambiguous—unlike the original chart's vague scale. <strong>Other elements:</strong> annotated points with exact case counts at Jan 2020, Dec 2020, Sep 2021, and Jan 2022 give specific numbers where they matter. <strong>Data transformations:</strong> I apply a 7-day rolling mean to daily <code>new_confirmed</code> to smooth noise and emphasize trend—something I liked about the original and wanted to keep. I also split the timeline into two Jan–Jan segments mapped onto the same month axis so same-month comparison is direct. These choices make the intended message (trend, seasonality, and the Omicron peak) easy to read. Truncating the second year's line at the peak keeps the focus on "how high it got" rather than the post-peak drop. <strong>What is obscured or down-played:</strong> Seasonal pattern (e.g., higher cases in late fall–winter, lower in spring–summer) can still be read from the two overlaid lines, but it is not immediately obvious at first glance—and in that sense the clarity of seasonality is on a similar level to the original graph. That is partly inevitable: the two years do not follow the same month-by-month path, so what we see are rough trends over seasons rather than a strict, month-specific pattern. The post-peak decline in January 2022 is omitted because the orange line is truncated at the peak; that is an intentional choice to emphasize how high cases rose up to that point rather than the drop that followed.
+			</p>
+
+			<p>
+				In Step 2 we criticized the original spiral for being hard to read—especially the ambiguous relationship between the red band and the black line—and for making it difficult to compare numbers across different times of the year and to get more than a rough sense of the values because the scale was vague. The final design addresses these issues: there is no band whose meaning is unclear; we use a single mark type (lines) with a clear linear scale on both axes, so comparison across months and years is straightforward and exact case counts are given at key dates. The critique about ambiguity is therefore fully addressed. The process in Step 2 was useful because it forced me to try different ways of showing the data and made the tradeoffs concrete. I first tried a linear timeline to fix readability, but that lost seasonal patterns; I then tried a cyclical design again, but the cyclical layout still made comparison and scale confusing. I then explored two linear panels (one per year) to get a clear quantitative scale and same-month alignment but two panels felt like two separate stories and were hard to interpret as one message. Putting both years on one graph as two overlaid lines kept the clarity of a linear scale and same-month comparison in a single view. The major tradeoff is that a spiral can suggest seasonal structure but at the cost of readability and precise quantitative comparison; a linear, month-aligned chart supports comparison and numbers but does not preserve the spiral's cyclical expression of seasonality. I decided to give up the spiral's shape in exchange for clarity and comparability, but I gained back some of its advantage in expressing seasonality by simply overlaying two years. Another tradeoff is that the original visualization is very creative and captures the audience's attention, while my visualization is more conventional—but I think it is better to have a visualization that tells a clear story and showcases clear data instead of capturing attention at the cost of clear stats.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
